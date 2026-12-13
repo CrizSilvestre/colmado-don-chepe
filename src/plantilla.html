@@ -1,0 +1,162 @@
+<title>El Colmado de Don Chepe</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600;700&family=VT323&family=Caveat:wght@500;700&display=swap">
+<style>
+/* Un solo mundo: el colmado de noche, madera y azul de mostrador. La escena manda arriba; debajo, el pedido y la caja. */
+:root{
+  --fondo:#1b120c; --panel:#2a1c13; --panel2:#3a2819; --borde:#5a3d24;
+  --papel:#f6e7c8; --tinta:#f6e7c8; --tenue:#c7a982;
+  --oro:#ffcf4a; --azul:#3aa6d6; --verde:#5fd38d; --rojo:#ff6b55;
+  --pixel:"Pixelify Sans","VT323",monospace; --terminal:"VT323","Courier New",monospace; --mano:"Caveat","Comic Sans MS",cursive;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{min-height:100%}
+body{margin:0;background:var(--fondo);color:var(--tinta);font-family:var(--terminal);font-size:20px;line-height:1.15;-webkit-tap-highlight-color:transparent;user-select:none}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
+.app{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:10px;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.logo{font-family:var(--pixel);font-weight:700;font-size:clamp(18px,3.4vw,26px);letter-spacing:.02em;color:var(--oro);text-shadow:2px 2px 0 #b8432f;line-height:1.5}
+.logo span{display:block;font-family:var(--terminal);font-size:18px;color:var(--tenue);text-shadow:none}
+.hud{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.chip{background:var(--panel);border:2px solid var(--borde);padding:2px 8px;font-size:19px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.chip b{color:var(--oro);font-weight:400}
+.chip.noche{border-color:#ff5a45;background:#3a0f0c}.chip.noche b{color:#ff8a6a;animation:latido 1s steps(2) infinite}
+@keyframes latido{50%{opacity:.55}}
+.ib{background:var(--panel);border:2px solid var(--borde);color:var(--tinta);padding:2px 8px;font-size:19px}
+.ib[aria-pressed="true"]{border-color:var(--oro);color:var(--oro)}
+.escenaWrap{position:relative;border:4px solid var(--borde);background:#000;line-height:0;overflow:hidden}
+#lienzo{width:100%;height:auto;image-rendering:pixelated;image-rendering:crisp-edges;display:block;touch-action:manipulation}
+.per{position:absolute;left:8px;bottom:8px;background:#000a;color:var(--papel);font-size:clamp(13px,1.8vw,18px);padding:1px 8px;line-height:1.3;pointer-events:none}
+#strikes{position:absolute;right:8px;top:8px;background:#3a0f0cdd;border:2px solid #ff5a45;color:#ffb3a6;font-family:var(--pixel);font-weight:600;font-size:clamp(12px,1.8vw,16px);padding:5px 8px;line-height:1.4;letter-spacing:.06em}
+#strikes span{color:#7a3a30;margin-left:3px}#strikes span.x{color:#ff5a45}
+#globos{position:absolute;inset:0;pointer-events:none}
+.globo{position:absolute;transform:translateX(-50%);background:#fffdf4;color:#2a1c13;border:2px solid #2a1c13;padding:3px 8px 4px;font-size:clamp(12px,1.75vw,19px);line-height:1.05;max-width:min(36%,300px);width:max-content;box-shadow:3px 3px 0 #0006;text-align:center}
+.globo::after{content:"";position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);border:6px solid transparent;border-top-color:#2a1c13;border-bottom:0}
+.globo.chepe{background:#fff3c4}
+#carta{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:min(92%,560px);background:#2a1c13f2;border:3px solid var(--oro);padding:10px 12px;line-height:1.15;display:flex;flex-direction:column;gap:8px;box-shadow:0 6px 0 #0008;z-index:3}
+#carta p{margin:0;font-size:clamp(15px,2vw,20px)}
+#carta b{color:var(--oro);font-weight:400}
+#carta .btn{min-width:0;font-size:clamp(12px,1.7vw,15px);padding:7px 8px}
+.tiempo{height:4px;background:#0006}.tiempo i{display:block;height:100%;background:var(--oro);animation:vacia linear forwards}
+@keyframes vacia{from{width:100%}to{width:0}}
+.cartel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#000c;text-align:center;line-height:1.3;padding:16px;z-index:4;animation:entra .4s ease-out}
+.cartel b{font-family:var(--pixel);font-weight:700;font-size:clamp(26px,6vw,56px);color:var(--oro);text-shadow:3px 3px 0 #b8432f}
+.cartel span{font-size:clamp(16px,2.6vw,26px);color:var(--papel)}
+.cartel small{font-size:clamp(14px,2vw,20px);color:var(--tenue);max-width:560px}
+.cartel.noche{background:#05030ae6}.cartel.noche b{color:#ff5a45;text-shadow:3px 3px 0 #3a0f0c;animation:latido .8s steps(2) 4}
+@keyframes entra{from{opacity:0}}
+.panel{background:var(--panel);border:4px solid var(--borde);padding:12px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px}
+@media (max-width:760px){.panel{grid-template-columns:minmax(0,1fr)}}
+.col{display:flex;flex-direction:column;gap:8px;min-width:0}
+.panel h2{margin:0;font-family:var(--pixel);font-weight:600;font-size:19px;color:var(--oro);line-height:1.2}
+.dice{margin:0;color:var(--papel);font-size:20px}
+.nota{background:#fffdf2;color:#24408a;font-family:var(--mano);font-size:24px;line-height:1.05;padding:8px 12px;transform:rotate(-1.2deg);box-shadow:3px 3px 0 #0006;background-image:repeating-linear-gradient(#fffdf2 0 23px,#c9d8f0 23px 24px)}
+.nota b{display:block;font-family:var(--terminal);font-weight:400;font-size:16px;color:#8a7a6a}
+.lista{display:flex;flex-direction:column;gap:6px}
+.linea{display:flex;align-items:center;gap:10px;background:var(--panel2);border:2px solid var(--borde);padding:6px 8px;font-size:20px;color:var(--tinta);text-align:left;width:100%;box-shadow:inset 0 -3px 0 #0003}
+.linea:not(:disabled):hover{border-color:var(--oro)}
+.linea:disabled{cursor:default}
+.linea img{width:36px;height:44px;image-rendering:pixelated;flex:none}
+.linea .t{flex:1;min-width:0}
+.linea small{display:block;color:var(--tenue);font-size:16px}
+.linea .e{font-family:var(--pixel);font-weight:600;font-size:14px;color:#1b120c;background:var(--oro);padding:3px 7px;white-space:nowrap}
+.linea.hecha{border-color:var(--verde)}.linea.hecha .e{background:var(--verde)}
+.linea.hecha .t{text-decoration:line-through;text-decoration-color:var(--verde)}
+.linea.nohay{opacity:.5}.linea.nohay .e{background:#8a7560}
+.ayuda{margin:0;color:var(--tenue);font-size:18px}
+.acc{display:flex;gap:8px;flex-wrap:wrap}
+.btn{flex:1;min-width:110px;font-family:var(--pixel);font-weight:600;font-size:16px;line-height:1.2;padding:10px 10px;letter-spacing:.02em;border:0;color:#1b120c;background:var(--oro);box-shadow:inset -3px -3px 0 #c99415,inset 3px 3px 0 #ffe9a3}
+.btn:active{box-shadow:inset 3px 3px 0 #c99415}
+.btn.az{background:var(--azul);box-shadow:inset -3px -3px 0 #1f6f93,inset 3px 3px 0 #8fd3f0}
+.btn.ro{background:var(--rojo);box-shadow:inset -3px -3px 0 #b8432f,inset 3px 3px 0 #ffb3a6}
+.btn.gr{background:#8a7560;box-shadow:inset -3px -3px 0 #5f4f40,inset 3px 3px 0 #b8a38c;color:#f6e7c8}
+.btn:disabled{opacity:.35;pointer-events:none}
+.racha{font-size:19px;color:var(--oro);min-height:0}
+.fila{display:flex;align-items:center;gap:8px;border-bottom:2px dotted var(--borde);padding:5px 0}
+.fila img{width:24px;height:30px;image-rendering:pixelated;flex:none}
+.fila .n{flex:1;min-width:0}
+.fila small{display:block;color:var(--tenue);font-size:16px}
+#fila{font-size:17px;color:var(--tenue);display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+#fila span{background:var(--panel2);border:1px solid var(--borde);padding:0 6px;color:var(--papel)}
+.modal{position:fixed;inset:0;background:#0b0705d9;display:grid;place-items:center;z-index:20;padding:16px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px))}
+.caja{background:var(--panel);border:4px solid var(--oro);padding:16px;width:min(500px,100%);max-height:calc(100vh - 32px);overflow:auto;display:flex;flex-direction:column;gap:10px}
+.caja h3{margin:0;font-family:var(--pixel);font-weight:700;font-size:21px;line-height:1.2;color:var(--oro)}
+.caja h4{margin:6px 0 0;font-family:var(--pixel);font-weight:600;font-size:16px;color:var(--azul);letter-spacing:.04em}
+.caja p{margin:0}
+.pant{font-family:var(--pixel);font-weight:600;font-size:28px;text-align:right;background:#0e1a12;color:var(--verde);border:3px solid var(--borde);padding:10px;font-variant-numeric:tabular-nums}
+.tec{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tec button{font-family:var(--pixel);font-weight:600;font-size:22px;padding:12px 0;border:0;background:var(--panel2);color:var(--tinta);box-shadow:inset -3px -3px 0 #22160d,inset 3px 3px 0 #5a3d24}
+.mon{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.mon button{font-family:var(--pixel);font-weight:600;font-size:16px;padding:13px 0;border:0;background:#d8b04a;color:#2a1c13;box-shadow:inset -3px -3px 0 #8f6f1f,inset 3px 3px 0 #ffe9a3;border-radius:999px}
+.mon button.bi{border-radius:0;background:#b9a4d6;box-shadow:inset -3px -3px 0 #6a5a8a,inset 3px 3px 0 #e2d6f2}
+.mon button.bi[data-v="100"]{background:#e3c46a}.mon button.bi[data-v="200"]{background:#c9a07a}.mon button.bi[data-v="500"]{background:#8fbf79}
+.tabla{width:100%;border-collapse:collapse;font-size:19px;font-variant-numeric:tabular-nums}
+.tabla td{padding:4px 2px;border-bottom:2px dotted var(--borde)}
+.tabla td:last-child{text-align:right;color:var(--oro)}
+.mini{font-family:var(--pixel);font-weight:600;font-size:14px;padding:8px;border:0;background:var(--azul);color:#0b0705;white-space:nowrap}
+.ya{font-family:var(--pixel);font-size:14px;color:var(--verde);font-weight:600}
+.libreta{background:#fffdf2;color:#1d2f6a;font-family:var(--mano);font-size:22px;line-height:1;padding:8px 10px 10px 34px;position:relative;background-image:linear-gradient(90deg,transparent 26px,#e88 26px 28px,transparent 28px),repeating-linear-gradient(#fffdf2 0 25px,#bcd0ee 25px 26px)}
+.lhead{font-weight:700;font-size:26px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;height:26px}
+.lhead span{font-size:18px;color:#8a5a5a;font-weight:500}
+.lrow{display:grid;grid-template-columns:62px 1fr 56px 58px;gap:4px;height:26px;align-items:end;white-space:nowrap}
+.lrow span{overflow:hidden;text-overflow:ellipsis}
+.lrow span:nth-child(3),.lrow span:nth-child(4){text-align:right}
+.lrow.nueva{color:#b22}.lrow.saldo{font-weight:700}.lrow.saldo span:last-child{color:#b22;border-bottom:2px solid #b22}
+.lrow.vacia{display:block;color:#9aa}
+.billete{position:relative;height:120px;background:var(--c);border:4px solid #0003;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:10px 16px;color:#fff;box-shadow:inset 0 0 0 6px #ffffff22;overflow:hidden}
+.billete b{font-family:var(--pixel);font-weight:700;font-size:40px;text-shadow:2px 2px 0 #0005}
+.billete span{font-size:16px;opacity:.85}
+.billete i{position:absolute;right:10px;bottom:8px;font-style:normal;font-size:16px;background:#0008;padding:2px 6px}
+.billete i:empty{display:none}.billete i.mal{color:#ffb3a6}.billete i.bien{color:#b8f5cf}
+.toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:#0b0705;border:3px solid var(--oro);color:var(--papel);padding:6px 12px;font-size:21px;z-index:40;max-width:92vw;text-align:center}
+.pie{font-size:16px;color:#8a7560;text-align:center}
+@media (max-width:560px){.chip,.ib{font-size:16px;padding:1px 6px}.logo span{display:none}.hud{gap:4px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="app">
+  <header class="top">
+    <div class="logo">COLMADO DON CHEPE<span>Siempre a la orden · barrio adentro</span></div>
+    <div class="hud">
+      <span class="chip"><b id="hDia">LUNES · DÍA 1</b></span>
+      <span class="chip"><b id="hHora">7:00 AM</b></span>
+      <span class="chip">CAJA <b id="hCaja">RD$0</b></span>
+      <span class="chip">FIAO <b id="hFiao">RD$0</b></span>
+      <span class="chip"><b id="hFama">★★★☆☆</b></span>
+      <button class="ib" id="bRadio" type="button" aria-pressed="false">📻 BACHATA</button>
+      <button class="ib" id="bSon" type="button" aria-pressed="true">SONIDO</button>
+    </div>
+  </header>
+  <div class="escenaWrap">
+    <canvas id="lienzo" width="480" height="270" role="img" aria-label="El colmado: Don Chepe detrás del mostrador y la fila de clientes"></canvas>
+    <div class="per" id="hPer"></div>
+    <div id="strikes" hidden></div>
+    <div id="globos" aria-hidden="true"></div>
+    <div id="carta" hidden role="alertdialog" aria-live="assertive"></div>
+    <div id="cartel" class="cartel" hidden aria-live="polite"></div>
+  </div>
+  <section class="panel" aria-live="polite">
+    <div class="col">
+      <h2 id="pTit">Abriendo el colmado…</h2>
+      <p class="dice" id="pDice"></p>
+      <div class="nota" id="nota" hidden></div>
+      <div class="lista" id="lista"></div>
+    </div>
+    <div class="col">
+      <p class="ayuda" id="ayuda">Toca cada cosa del pedido para despacharla: Chepe va a buscarla y cada producto tiene su minijuego. Cuando esté todo, cobra.</p>
+      <div class="racha" id="racha"></div>
+      <div class="acc">
+        <button class="btn" id="bCobrar" type="button" disabled>COBRAR</button>
+        <button class="btn gr" id="bNapa" type="button" disabled>ÑAPA</button>
+      </div>
+      <div class="acc" id="bEsp"></div>
+      <div class="acc"><button class="btn az" id="bLibreta" type="button">LIBRETA DEL FIAO</button></div>
+      <div id="fila"></div>
+    </div>
+  </section>
+  <p class="pie">Marcas de parodia; cualquier parecido es puro cariño de barrio.</p>
+</div>
+<div class="modal" id="modal" hidden><div class="caja" id="caja" role="dialog" aria-modal="true"></div></div>
